@@ -1,5 +1,5 @@
 # Section that checks the characteristics of a password to decide if it is strong or weak.
-
+#-------------------------------------------------------------
 def check_length(password):
     length = len(password)
     points = 0
@@ -44,6 +44,40 @@ def has_special_character(password):
 
     return points
 #-------------------------------------------------------------
+common_passwords = [
+    "password",
+    "123456",
+    "12345678",
+    "123456789",
+    "qwerty",
+    "1234567890",
+    "password1",
+    "1234567",
+    "123123",
+    "111111",
+    "12345678910",
+    "abc123",
+    "qwerty123",
+    "letmein",
+    "welcome",
+    "admin",
+    "321",
+    "54321",
+    "dragon",
+    "football",
+    "123"
+]
+#-------------------------------------------------------------
+def check_for_common_passwords(password):
+    points = 0
+    password = password.lower()
+    if password in common_passwords:
+        points += 0
+    else:
+        points += 20
+
+    return points
+#-------------------------------------------------------------
 def calculate_score(password):
     score = 0
 
@@ -52,9 +86,26 @@ def calculate_score(password):
     score += has_lowercase(password)
     score += has_number(password)
     score += has_special_character(password)
+    score += check_for_common_passwords(password)
 
     return score
+#-------------------------------------------------------------
+def get_password_strength(score):
+    if score <= 29:
+        return "Very Weak"
+    elif score <= 49:
+        return "Weak"
+    elif score <= 69:
+        return "Decent"
+    elif score <= 89:
+        return "Strong"
+    else:
+        return "Very Strong"
+#-------------------------------------------------------------
 
 password = input("Enter a password: ")
 
-print(calculate_score(password))
+score = calculate_score(password)
+
+print("Password Score: " + str(score) + "/100")
+print("Password Strength: " + get_password_strength(score))
