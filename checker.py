@@ -1,5 +1,8 @@
 # Section that checks the characteristics of a password to decide if it is strong or weak.
 
+with open("common_passwords.txt", "r", encoding="utf-8") as file:
+    common_passwords = file.read().splitlines()
+
 #-------------------------------------------------------------
 
 def check_length(password):
@@ -89,32 +92,6 @@ def check_for_sequential_characters(password):
     else:
         points = 5
         return points
-
-#-------------------------------------------------------------
-
-common_passwords = [
-    "password",
-    "123456",
-    "12345678",
-    "123456789",
-    "qwerty",
-    "1234567890",
-    "password1",
-    "1234567",
-    "123123",
-    "111111",
-    "12345678910",
-    "abc123",
-    "qwerty123",
-    "letmein",
-    "welcome",
-    "admin",
-    "321",
-    "54321",
-    "hello",
-    "football",
-    "123"
-]
 
 #-------------------------------------------------------------
 
@@ -245,6 +222,9 @@ def give_suggestions(password):
 
     if length_points <= 0:
          print("- Make your password longer")
+
+    if length_points < 40 and length_points > 0:
+         print("- Make your password even longer")
 
     if uppercase_points == 0:
          print("- Add an uppercase character")
