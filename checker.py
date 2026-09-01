@@ -1,5 +1,7 @@
 # Section that checks the characteristics of a password to decide if it is strong or weak.
+
 #-------------------------------------------------------------
+
 def check_length(password):
     length = len(password)
     points = 0
@@ -13,21 +15,27 @@ def check_length(password):
         points += 40
 
     return points
+
 #-------------------------------------------------------------
+
 def has_uppercase(password):
     points = 0
     if password != password.lower():
         points += 10
         
     return points
+
 #-------------------------------------------------------------
+
 def has_lowercase(password):
     points = 0
     if password != password.upper():
         points += 10
 
     return points
+
 #-------------------------------------------------------------    
+
 def has_number(password):
     points = 0
     for char in password:
@@ -36,7 +44,9 @@ def has_number(password):
             return points
 
     return points
+
 #-------------------------------------------------------------
+
 def has_special_character(password):
     points = 0
     for char in password:
@@ -45,7 +55,9 @@ def has_special_character(password):
             return points
 
     return points
+
 #-------------------------------------------------------------
+
 def check_for_repeated_characters(password):
     points = 10
     for char in password:
@@ -54,7 +66,9 @@ def check_for_repeated_characters(password):
             return points
 
     return points
+
 #-------------------------------------------------------------
+
 def check_for_sequential_characters(password):
     points = 0
     sequential_count = 0
@@ -75,7 +89,9 @@ def check_for_sequential_characters(password):
     else:
         points = 5
         return points
+
 #-------------------------------------------------------------
+
 common_passwords = [
     "password",
     "123456",
@@ -99,7 +115,9 @@ common_passwords = [
     "football",
     "123"
 ]
+
 #-------------------------------------------------------------
+
 def check_for_common_passwords(password):
     points = 0
     password = password.lower()
@@ -108,24 +126,44 @@ def check_for_common_passwords(password):
         return points
 
     return points
+
 #-------------------------------------------------------------
+
 def calculate_score(password):
     score = 0
 
-    score += check_length(password)
-    score += has_uppercase(password)
-    score += has_lowercase(password)
-    score += has_number(password)
-    score += has_special_character(password)
-    score += check_for_repeated_characters(password)
-    score += check_for_common_passwords(password)
-    score += check_for_sequential_characters(password)
+    length_points = check_length(password)
+    uppercase_points = has_uppercase(password)
+    lowercase_points = has_lowercase(password)
+    number_points = has_number(password)
+    special_points = has_special_character(password)
+    repeated_points = check_for_repeated_characters(password)
+    sequential_points = check_for_sequential_characters(password)
+    common_points = check_for_common_passwords(password)
 
+    score = length_points + uppercase_points + lowercase_points + number_points + special_points + repeated_points + sequential_points + common_points
+
+    print("\033[1;4mPassword Strength\033[0m")
+    print("Password Score: " + str(score) + "/100")
+    print("Password Strength: " + get_password_strength(score))
+
+    print("--------------------------------------------")
+    print("\033[1;4mPoint Breakdown\033[0m")
+    give_feedback(password)
+    
+    print("--------------------------------------------")
+    print("\033[1;4mSuggestions\033[0m")
+    give_suggestions(password)
+    
     if score < 0:
-        score = 0    
+        score = 0
+    elif score > 100:
+        score = 100    
 
     return score
+
 #-------------------------------------------------------------
+
 def get_password_strength(score):
     if score <= 29:
         return "Very Weak"
@@ -137,20 +175,100 @@ def get_password_strength(score):
         return "Strong"
     else:
         return "Very Strong"
+
+#-------------------------------------------------------------
+
+def give_feedback(password):
+
+    length_points = check_length(password)
+    uppercase_points = has_uppercase(password)
+    lowercase_points = has_lowercase(password)
+    number_points = has_number(password)
+    special_points = has_special_character(password)
+    repeated_points = check_for_repeated_characters(password)
+    sequential_points = check_for_sequential_characters(password)
+    common_points = check_for_common_passwords(password)
+       
+    if length_points <0:
+            print("Password too short: -5 Points")
+    elif length_points == 0:
+            print("Password could be longer: 0 Points")
+    elif length_points > 0:
+            print("Adequate length: + " + str(length_points)+ " Points")
+    
+    if uppercase_points == 0:
+            print("Missing uppercase: 0 Points")
+    else:
+            print("Has an uppercase: + " + str(uppercase_points)+ " Points")
+    
+    if lowercase_points == 0:
+            print("Missing lowercase: 0 Points")
+    else:
+            print("Has a lowercase: + " + str(lowercase_points)+ " Points")
+    
+    if number_points == 0:
+            print("Missing number: 0 Points")
+    else:
+            print("Has a number: + " + str(number_points)+ " Points")
+    
+    if special_points == 0:
+            print("Missing special character: 0 Points")
+    else:
+            print("Has a special character: + " + str(special_points)+ " Points")
+    
+    if repeated_points > 0:
+            print("No excessive repeated characters: + " + str(repeated_points)+ " Points")
+    else:
+            print("Too many repeated characters: 0 Points")
+    
+    if sequential_points > 0:
+            print("Has no sequential characters: + " + str(sequential_points)+ " Points")
+    else:
+            print("Sequential characters detected: " + str(sequential_points)+ " Points")
+    
+    if common_points == 0:
+            print("Not a common password: ✅")
+    else:
+            print("Common password detected: " + str(common_points)+ " Points")
+
+#-------------------------------------------------------------
+
+def give_suggestions(password):
+    length_points = check_length(password)
+    uppercase_points = has_uppercase(password)
+    lowercase_points = has_lowercase(password)
+    number_points = has_number(password)
+    special_points = has_special_character(password)
+    repeated_points = check_for_repeated_characters(password)
+    sequential_points = check_for_sequential_characters(password)
+    common_points = check_for_common_passwords(password)
+
+    if length_points <= 0:
+         print("- Make your password longer")
+
+    if uppercase_points == 0:
+         print("- Add an uppercase character")
+
+    if lowercase_points == 0:
+        print("- Add a lowercase character")
+
+    if number_points == 0:
+         print("- Add a number")
+
+    if special_points == 0:
+         print("- Add a special character")
+
+    if repeated_points == 0:
+         print("- Avoid excessive repeated characters")
+
+    if sequential_points < 0:
+         print("- Avoid sequential characters")
+
+    if common_points < 0:
+        print("- Avoid using common passwords")
+    print("--------------------------------------------")
 #-------------------------------------------------------------
 
 password = input("Enter a password: ")
-
-score = calculate_score(password)
-
-print("Password Score: " + str(score) + "/100")
-print("Password Strength: " + get_password_strength(score))
-
-print("Length:", check_length(password))
-print("Uppercase:", has_uppercase(password))
-print("Lowercase:", has_lowercase(password))
-print("Number:", has_number(password))
-print("Special:", has_special_character(password))
-print("Repeated:", check_for_repeated_characters(password))
-print("Sequential:", check_for_sequential_characters(password))
-print("Common:", check_for_common_passwords(password))
+print("--------------------------------------------")
+calculate_score(password)
